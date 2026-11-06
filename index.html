@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alexandre Ducret — Motion designer</title>
+  <meta name="description" content="Portfolio de motion design : logos animés, titrages, habillages et mondes 3D. Un cristal, un défilement, du mouvement juste.">
+  <!-- Brouillon : retirer la ligne suivante pour que le site soit référencé. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#040307">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040307'/%3E%3Cpath d='M16 4 26 13 16 28 6 13z' fill='%238d4dff'/%3E%3Cpath d='M16 4 26 13H6z' fill='%23c9a2ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+  <script>
+    // Avant le premier rendu : mouvement réduit ou non.
+    (() => {
+      const h = document.documentElement;
+      h.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('calme');
+    })();
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js?v=1"></script>
+</head>
+<body class="charge">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <div class="halo" aria-hidden="true"></div>
+
+  <!-- Plan arrière : les mots géants (décoratifs), sous le cristal -->
+  <div class="plan plan--mots" aria-hidden="true">
+    <p class="mot mot--0" data-ch="0" data-etroit="NÉ DU|MOUVE|MENT"><span class="ligne">NÉ DU</span><span class="ligne">MOUVEMENT</span></p>
+    <p class="mot mot--1" data-ch="1"><span class="ligne">FORME</span></p>
+    <p class="mot mot--2" data-ch="2"><span class="ligne">RYTHME</span></p>
+    <p class="mot mot--3" data-ch="3"><span class="ligne">MATIÈRE</span></p>
+    <p class="mot mot--4" data-ch="4"><span class="ligne">PROJETS</span></p>
+    <p class="mot mot--5" data-ch="5" data-etroit="PAR|LONS"><span class="ligne">PARLONS</span></p>
+  </div>
+
+  <canvas class="webgl" aria-hidden="true"></canvas>
+  <!-- Repli sans WebGL : un cristal dessiné -->
+  <svg class="gemme-fixe" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <polygon points="100,12 168,70 100,188 32,70" class="g0"/>
+    <polygon points="100,12 168,70 32,70" class="g1"/>
+    <polygon points="32,70 100,70 100,188" class="g2"/>
+    <polygon points="168,70 100,70 100,188" class="g3"/>
+    <polygon points="100,12 132,70 68,70" class="g4"/>
+  </svg>
+  <div class="voile" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a class="logo" href="#haut" data-aller="0">Alexandre Ducret</a>
+    <p class="entete__dispo etiquette"><span class="point" aria-hidden="true"></span>Disponible pour de nouveaux projets</p>
+    <a class="bouton bouton--petit" href="mailto:alexdcrt23@gmail.com">Écrire</a>
+  </header>
+
+  <nav class="rail" aria-label="Chapitres">
+    <ol>
+      <li><a href="#haut" data-aller="0"><span class="rail__n">00</span><span class="rail__nom">Accueil</span></a></li>
+      <li><a href="#forme" data-aller="1"><span class="rail__n">01</span><span class="rail__nom">Forme</span></a></li>
+      <li><a href="#rythme" data-aller="2"><span class="rail__n">02</span><span class="rail__nom">Rythme</span></a></li>
+      <li><a href="#matiere" data-aller="3"><span class="rail__n">03</span><span class="rail__nom">Matière</span></a></li>
+      <li><a href="#projets" data-aller="4"><span class="rail__n">04</span><span class="rail__nom">Projets</span></a></li>
+      <li><a href="#contact" data-aller="5"><span class="rail__n">05</span><span class="rail__nom">Contact</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- Plan avant : les textes, un chapitre à la fois -->
+  <main class="plan plan--textes" id="contenu">
+    <article class="ch ch--0" data-ch="0" aria-labelledby="h-0">
+      <p class="flanc flanc--g etiquette">On donne forme<br>au temps.</p>
+      <p class="flanc flanc--d etiquette">Motion design<br>2D · 3D · temps réel</p>
+      <div class="ch__bas">
+        <h1 class="etiquette" id="h-0">Alexandre Ducret — motion designer</h1>
+        <p class="lead">Logos animés, titrages, habillages et mondes en 3D&nbsp;: je donne forme au temps, du premier croquis à l’export.</p>
+        <div class="actions">
+          <a class="bouton" href="#projets" data-aller="4">Voir les projets</a>
+          <a class="bouton bouton--ligne" href="mailto:alexdcrt23@gmail.com">Écrire</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch ch--1" data-ch="1" aria-labelledby="h-1">
+      <div class="ch__bas">
+        <p class="etiquette">01 — Forme</p>
+        <h2 class="enonce" id="h-1">Une identité qui bouge avant de parler.</h2>
+        <p class="lead">Logos animés, systèmes graphiques, transitions&nbsp;: une forme simple, un mouvement juste, et la marque se reconnaît en trois secondes.</p>
+      </div>
+      <ul class="ch__faits etiquette">
+        <li>Logos animés</li>
+        <li>Identités en mouvement</li>
+        <li>Transitions et boucles</li>
+      </ul>
+    </article>
+
+    <article class="ch ch--2" data-ch="2" aria-labelledby="h-2">
+      <div class="ch__bas">
+        <p class="etiquette">02 — Rythme</p>
+        <h2 class="enonce" id="h-2">Chaque image tombe sur le temps.</h2>
+        <p class="lead">Titrage, habillage, motion typographique, clips&nbsp;: je cale chaque coupe sur la musique et chaque lettre sur la respiration du plan.</p>
+      </div>
+      <ul class="ch__faits etiquette">
+        <li>Titrage et générique</li>
+        <li>Habillage et clips</li>
+        <li>Montage sur la musique</li>
+      </ul>
+    </article>
+
+    <article class="ch ch--3" data-ch="3" aria-labelledby="h-3">
+      <div class="ch__bas">
+        <p class="etiquette">03 — Matière</p>
+        <h2 class="enonce" id="h-3">Du verre, de la lumière, du liquide.</h2>
+        <p class="lead">Scènes 3D, simulations, shaders&nbsp;: des matières qui réagissent à la lumière, rendues en vidéo ou jouées en temps réel dans le navigateur.</p>
+      </div>
+      <ul class="ch__faits etiquette">
+        <li>Scènes et rendus 3D</li>
+        <li>Shaders et simulations</li>
+        <li>Temps réel dans le navigateur</li>
+      </ul>
+    </article>
+
+    <article class="ch ch--4" data-ch="4" aria-labelledby="h-4">
+      <div class="ch__entete">
+        <p class="etiquette">04 — Projets</p>
+        <h2 class="enonce" id="h-4">Quelques mouvements.</h2>
+      </div>
+      <ol class="travaux" data-travaux>
+        <li><button class="rang" type="button" data-teinte="#4d7bff" data-n="01" data-type="Titrage typographique" data-annee="2026" data-texte="Un film de quarante-cinq secondes où chaque mot arrive sur un temps de la musique, puis se défait comme une vague."><span class="rang__n">01</span><span class="rang__nom">Marée</span><span class="rang__type">Titrage typographique · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+        <li><button class="rang" type="button" data-teinte="#e36bff" data-n="02" data-type="Identité animée" data-annee="2026" data-texte="Un logo de verre qui se plie sur lui-même, et ses déclinaisons : ouverture, transition, signature de fin."><span class="rang__n">02</span><span class="rang__nom">Verre vivant</span><span class="rang__type">Identité animée · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+        <li><button class="rang" type="button" data-teinte="#38d6ff" data-n="03" data-type="Habillage" data-annee="2026" data-texte="L’habillage d’un match de nuit : présentation des équipes, score, replays, tout dans la même lumière bleue."><span class="rang__n">03</span><span class="rang__nom">Nuit riviera</span><span class="rang__type">Habillage · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+        <li><button class="rang" type="button" data-teinte="#ff8a5c" data-n="04" data-type="3D et simulation" data-annee="2026" data-texte="Du chocolat qui fond, simulé image par image, pour une marque qui voulait qu’on entende le gras."><span class="rang__n">04</span><span class="rang__nom">Fonte</span><span class="rang__type">3D et simulation · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+        <li><button class="rang" type="button" data-teinte="#3ad6c8" data-n="05" data-type="Temps réel" data-annee="2026" data-texte="Une traversée en 3D temps réel d’une cité engloutie, jouée dans le navigateur, sans vidéo."><span class="rang__n">05</span><span class="rang__nom">Atlantide</span><span class="rang__type">Temps réel · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+        <li><button class="rang" type="button" data-teinte="#9a5cff" data-n="06" data-type="Logo animé" data-annee="2026" data-texte="Une boucle de six secondes : un prisme qui tourne, se décompose et revient à son point de départ."><span class="rang__n">06</span><span class="rang__nom">Prisme</span><span class="rang__type">Logo animé · 2026</span><span class="rang__fleche" aria-hidden="true">↗</span></button></li>
+      </ol>
+    </article>
+
+    <article class="ch ch--5" data-ch="5" aria-labelledby="h-5">
+      <div class="ch__bas">
+        <p class="etiquette">05 — Contact</p>
+        <h2 class="enonce" id="h-5">Une idée qui devrait bouger&nbsp;?</h2>
+        <a class="courriel" href="mailto:alexdcrt23@gmail.com">alexdcrt23@gmail.com</a>
+        <div class="actions">
+          <a class="bouton bouton--ligne" href="https://github.com/Lilduck6" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+          <a class="bouton bouton--ligne" href="../portfolio/index.html" target="_blank" rel="noopener">Portfolio web <span aria-hidden="true">↗</span><span class="visuellement-cache"> (nouvel onglet)</span></a>
+        </div>
+      </div>
+      <p class="ch__pied etiquette">© 2026 Alexandre Ducret · Fait à la main&nbsp;: HTML, CSS, JavaScript, Three.js</p>
+    </article>
+  </main>
+
+  <!-- Fiche d'un projet -->
+  <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre">
+    <div class="fiche__plan" aria-hidden="true"><span class="fiche__n"></span></div>
+    <div class="fiche__corps">
+      <p class="etiquette fiche__meta"></p>
+      <h3 class="fiche__titre" id="fiche-titre"></h3>
+      <p class="lead fiche__texte"></p>
+      <div class="actions">
+        <a class="bouton fiche__demande" href="mailto:alexdcrt23@gmail.com">Demander le film</a>
+        <button class="bouton bouton--ligne fiche__fermer" type="button">Fermer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Espace de défilement : une plage par chapitre (la hauteur est en vh) -->
+  <div class="parcours" aria-hidden="true">
+    <section id="haut" style="--h:200"></section>
+    <section id="forme" style="--h:170"></section>
+    <section id="rythme" style="--h:170"></section>
+    <section id="matiere" style="--h:170"></section>
+    <section id="projets" style="--h:200"></section>
+    <section id="contact" style="--h:140"></section>
+  </div>
+
+  <div class="chargeur" aria-hidden="true"><span class="chargeur__nom etiquette">Alexandre Ducret</span><span class="chargeur__trait"></span></div>
+</body>
+</html>

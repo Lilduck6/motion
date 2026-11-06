@@ -1,0 +1,266 @@
+/* Alexandre Ducret — motion designer.
+   Noir profond, blanc lilas, un cristal dont la lumière change de chapitre en chapitre. Mots géants en capitales romaines. */
+
+/* Valeurs pilotées par le JavaScript : enregistrées en <number>, une valeur invalide retombe sur 0 (et non sur l'opacité 1). */
+@property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --mv { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --e { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --x { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --dx { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  --noir: #040307;
+  --blanc: #efe9f6;
+  --gris: rgba(239, 233, 246, .88);
+  --gris-doux: rgba(239, 233, 246, .92);
+  --ligne: rgba(239, 233, 246, .2);
+  --accent: #c9a2ff;
+  --violet: #8d4dff;
+  --gemme-1: #2a1360;
+  --gemme-2: #4b25a3;
+  --gemme-3: #b88cff;
+  --gemme-4: #e6ccff;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --ff-titre: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  --ff-texte: 'Instrument Sans', system-ui, sans-serif;
+  --ff-mono: 'DM Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --fs-etiquette: .75rem;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--noir); }
+body {
+  margin: 0; min-height: 100svh; background: var(--noir); color: var(--blanc);
+  font: 400 1rem/1.5 var(--ff-texte); overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.evitement { position: fixed; left: 1rem; top: -4rem; z-index: 100; padding: .8rem 1.2rem; background: var(--blanc); color: var(--noir); transition: top .2s; }
+.evitement:focus { top: 1rem; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ——— les plans : halo (0) < cristal (2) < voile (3) < mots géants (4, avant le grain) < grain (4) < textes (5) < en-tête (10) */
+.plan { position: fixed; inset: 0; pointer-events: none; }
+.plan--mots { z-index: 4; overflow: clip; }   /* les mots passent DEVANT le cristal et le voile : ils ne sont jamais cachés */
+.halo {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(48% 52% at var(--halo-x, 50%) var(--halo-y, 45%), color-mix(in srgb, var(--halo, var(--violet)) 30%, transparent), transparent 72%);
+}
+.webgl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.voile {
+  position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(120% 95% at 50% 42%, transparent 52%, rgba(0, 0, 0, .66) 100%),
+    linear-gradient(to bottom, rgba(4, 3, 7, .94) 0, rgba(4, 3, 7, .86) 3.6rem, rgba(4, 3, 7, 0) 8.5rem),
+    linear-gradient(to top, rgba(4, 3, 7, var(--voile-bas, .88)), rgba(4, 3, 7, 0) 42%);
+}
+.grain {
+  position: fixed; inset: -60%; z-index: 4; pointer-events: none; opacity: .1; mix-blend-mode: screen;
+  background-image: var(--grain, none); background-size: 160px 160px; animation: grain .9s steps(5) infinite;
+}
+@keyframes grain { 0% { translate: 0 0; } 20% { translate: -4% 6%; } 40% { translate: 7% -3%; } 60% { translate: -6% -7%; } 80% { translate: 3% 5%; } 100% { translate: 0 0; } }
+.plan--textes { z-index: 5; }
+
+.etiquette { font: 500 var(--fs-etiquette)/1.6 var(--ff-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+
+/* ——— mots géants : une lettre par <span> ; --e (entrée) et --x (sortie) viennent du défilement */
+.mot {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center; white-space: nowrap;
+  font-family: var(--ff-titre); font-weight: 400; line-height: .92; letter-spacing: .02em; color: var(--blanc);
+  opacity: var(--mv, 0);
+}
+.mot .ligne { display: block; translate: calc(var(--dx, 0) * var(--dir, 1) * 1vw) 0; }
+.mot .ligne:nth-child(2) { --dir: -1; }
+.lettre {
+  --le: clamp(0, calc(var(--e, 0) * (1 + var(--n, 10) * .09) - var(--i, 0) * .09), 1);
+  --lx: clamp(0, calc(var(--x, 0) * (1 + var(--n, 10) * .06) - var(--i, 0) * .06), 1);
+  display: inline-block; translate: 0 calc((1 - var(--le)) * 64% - var(--lx) * 40%); opacity: calc(var(--le) * (1 - var(--lx)));
+}
+.mot { translate: 0 13svh; }
+.mot--0 { font-size: min(clamp(2.6rem, 10.4vw, 15rem), 17svh); }
+.mot--0 .ligne:first-child { font-size: .42em; justify-self: start; margin-left: .06em; letter-spacing: .1em; }
+.mot--1 { font-size: min(clamp(3rem, 19vw, 25rem), 30svh); }
+.mot--2 { font-size: min(clamp(3rem, 17vw, 23rem), 28svh); }
+.mot--3 { font-size: min(clamp(2.6rem, 15vw, 20rem), 25svh); }
+.mot--4 { font-size: min(clamp(3rem, 15vw, 20rem), 25svh); color: rgba(239, 233, 246, .12); }
+.mot--5 { translate: 0 5svh; font-size: min(clamp(3rem, 14vw, 19rem), 22svh); }
+
+/* ——— textes */
+.ch {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 7rem var(--pad) clamp(1.8rem, 5.5vh, 4rem); opacity: var(--v, 0);
+  translate: 0 calc((1 - var(--e, 0)) * 26px - var(--x, 0) * 26px);
+}
+.ch__bas { max-width: 35rem; }
+.ch :is(a, button) { pointer-events: none; }
+.ch[data-actif] :is(a, button) { pointer-events: auto; }
+.enonce {
+  margin: .55rem 0 1rem; font: 500 clamp(1.45rem, 2.5vw, 2.6rem)/1.1 var(--ff-titre); letter-spacing: .02em; text-wrap: balance;
+}
+.lead { max-width: 32rem; font-size: clamp(1rem, 1.12vw, 1.18rem); line-height: 1.6; color: var(--gris-doux); text-wrap: pretty; }
+.ch--0 h1 { margin-bottom: .9rem; }
+.ch__faits, .ch__meta { position: absolute; right: calc(var(--pad) + 4rem); bottom: clamp(1.8rem, 5.5vh, 4rem); display: grid; gap: .55rem; text-align: right; }
+.ch__pied { position: absolute; right: calc(var(--pad) + 4rem); bottom: clamp(1.8rem, 5.5vh, 4rem); text-align: right; max-width: 24rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.6rem; }
+
+/* petits textes posés de part et d'autre du cristal, à l'accueil */
+.flanc { position: absolute; max-width: 14rem; }
+.flanc--g { left: var(--pad); top: 27%; }
+.flanc--d { right: calc(var(--pad) + 4rem); top: 24%; text-align: right; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem 1.4rem;
+  border: 1.5px solid var(--blanc); border-radius: 999px; background: var(--blanc); color: var(--noir);
+  font: 500 .78rem/1 var(--ff-mono); letter-spacing: .13em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  transition: transform .4s var(--ease), background .3s, color .3s, border-color .3s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton:active { transform: translateY(0) scale(.98); }
+.bouton--ligne { background: transparent; color: var(--blanc); border-color: var(--ligne); }
+.bouton--ligne:hover { border-color: var(--blanc); }
+.bouton--petit { padding: .5rem 1.1rem; background: transparent; color: var(--blanc); border-color: var(--ligne); }
+.bouton--petit:hover { background: var(--blanc); color: var(--noir); }
+.courriel {
+  display: inline-block; margin-top: .4rem; font: 400 clamp(1.15rem, 2.3vw, 2.1rem)/1.2 var(--ff-titre); letter-spacing: .01em;
+  text-decoration: none; border-bottom: 1px solid var(--ligne); padding-bottom: .15em; transition: border-color .3s;
+}
+.courriel:hover { border-color: var(--blanc); }
+
+/* ——— projets : la liste */
+.ch--4 { justify-content: flex-start; padding-top: 6rem; }
+.ch__entete .enonce { margin-bottom: 0; }
+.travaux { margin-top: 1.4rem; max-width: min(46rem, 100%); border-top: 1px solid var(--ligne); }
+.rang {
+  display: grid; grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 1fr) 2rem; align-items: center; gap: 1rem; width: 100%;
+  min-height: 44px; padding: .62rem 0; border: 0; border-bottom: 1px solid var(--ligne); background: none; color: inherit;
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: padding .45s var(--ease), opacity .3s;
+}
+.rang__n { font: 500 var(--fs-etiquette)/1 var(--ff-mono); letter-spacing: .12em; color: var(--gris); }
+.rang__nom { font: 400 clamp(1.3rem, 2.2vw, 2.1rem)/1 var(--ff-titre); letter-spacing: .03em; }
+.rang__type { font: 500 var(--fs-etiquette)/1.4 var(--ff-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.rang__fleche { justify-self: end; transition: translate .45s var(--ease); }
+.rang:hover, .rang:focus-visible { padding-left: .9rem; }
+.rang:hover .rang__fleche, .rang:focus-visible .rang__fleche { translate: 3px -3px; }
+.travaux:hover .rang:not(:hover), .travaux:focus-within .rang:not(:focus-visible) { opacity: .42; }
+
+/* ——— fiche d'un projet (boîte de dialogue native : fond inerte, focus piégé, Échap pour fermer) */
+.fiche {
+  --teinte: var(--violet);
+  width: min(56rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); padding: 0; overflow: auto;
+  border: 1px solid var(--ligne); border-radius: 1.2rem; background: #07050d; color: var(--blanc);
+}
+.fiche[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); animation: fiche-entree .5s var(--ease); }
+.fiche::backdrop { background: rgba(4, 3, 7, .78); backdrop-filter: blur(6px); }
+@keyframes fiche-entree { from { opacity: 0; translate: 0 18px; } }
+.fiche__plan {
+  position: relative; min-height: 20rem; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 30% 28%, color-mix(in srgb, var(--teinte) 62%, transparent), transparent 70%),
+    radial-gradient(60% 55% at 78% 82%, color-mix(in srgb, var(--teinte) 38%, transparent), transparent 70%),
+    #0a0613;
+}
+.fiche__plan::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .1) 50%, transparent 62%); translate: -60% 0; animation: reflet 4.5s var(--ease) infinite; }
+@keyframes reflet { 55%, 100% { translate: 60% 0; } }
+.fiche__n { font: 400 clamp(6rem, 16vw, 11rem)/1 var(--ff-titre); color: rgba(239, 233, 246, .9); letter-spacing: .02em; }
+.fiche__corps { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.4rem, 3vw, 2.6rem); }
+.fiche__titre { margin: .5rem 0 1rem; font: 500 clamp(2rem, 4vw, 3.4rem)/1.04 var(--ff-titre); letter-spacing: .02em; }
+
+/* ——— en-tête et rail */
+.entete {
+  position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+  padding: .9rem var(--pad);
+}
+.logo {
+  display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;
+  font: 500 .86rem/1 var(--ff-titre); letter-spacing: .22em; text-transform: uppercase;
+}
+.entete__dispo { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
+.point { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); animation: pouls 2.4s ease-in-out infinite; }
+@keyframes pouls { 50% { opacity: .25; scale: .7; } }
+.rail { position: fixed; right: var(--pad); top: 50%; z-index: 10; translate: 0 -50%; }
+.rail ol { display: grid; gap: .15rem; }
+.rail a {
+  position: relative; display: flex; align-items: center; justify-content: flex-end; gap: .7rem; min-height: 44px; min-width: 44px;
+  text-decoration: none; color: var(--gris-doux);
+}
+.rail__n { font: 500 var(--fs-etiquette)/1 var(--ff-mono); letter-spacing: .1em; transition: color .3s; }
+.rail a::after { content: ''; width: .9rem; height: 1px; background: currentColor; transition: width .5s var(--ease); }
+.rail__nom {
+  position: absolute; right: calc(100% + .4rem); white-space: nowrap; font: 500 var(--fs-etiquette)/1 var(--ff-mono);
+  letter-spacing: .14em; text-transform: uppercase; opacity: 0; translate: 8px 0; transition: opacity .4s, translate .5s var(--ease); pointer-events: none;
+}
+.rail a[aria-current='true'] { color: var(--blanc); }
+.rail a[aria-current='true'] .rail__n { font-weight: 500; color: var(--accent); }
+.rail a[aria-current='true']::after { width: 2.2rem; }
+.rail a[aria-current='true'] .rail__nom, .rail a:hover .rail__nom, .rail a:focus-visible .rail__nom { opacity: 1; translate: 0 0; }
+.rail a:hover { color: var(--blanc); }
+
+/* ——— chargement */
+.chargeur {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: 1rem; background: var(--noir);
+  transition: opacity .9s .15s, visibility 0s 1.05s;
+}
+body:not(.charge) .chargeur { opacity: 0; visibility: hidden; pointer-events: none; }
+.chargeur__trait { position: relative; display: block; width: 11rem; height: 1px; background: var(--ligne); overflow: hidden; }
+.chargeur__trait::after { content: ''; position: absolute; inset: 0; background: var(--accent); translate: -100% 0; animation: charge 1.3s var(--ease) infinite; }
+@keyframes charge { to { translate: 100% 0; } }
+html.js body.charge :is(.plan, .halo, .entete, .rail) { opacity: 0; }
+.entete, .rail { transition: opacity 1.2s .5s; }
+
+/* ——— défilement : une plage par chapitre */
+.parcours section { height: calc(var(--h) * 1vh); height: calc(var(--h) * 1svh); }
+
+/* ——— sans WebGL : un cristal dessiné tient lieu de 3D */
+.gemme-fixe { display: none; }
+.sans-3d .gemme-fixe { display: block; position: fixed; left: 50%; top: 46%; z-index: 2; width: min(46vmin, 30rem); translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 0 3rem rgba(141, 77, 255, .5)); }
+.gemme-fixe .g0 { fill: var(--gemme-1); }
+.gemme-fixe .g1 { fill: var(--gemme-3); }
+.gemme-fixe .g2 { fill: var(--gemme-2); }
+.gemme-fixe .g3 { fill: var(--gemme-1); }
+.gemme-fixe .g4 { fill: var(--gemme-4); }
+
+/* ——— écrans étroits : le cristal est en haut, le texte se pose en bas */
+@media (max-width: 899px) {
+  .entete__dispo, .rail, .flanc { display: none; }
+  .ch { padding-top: 5rem; }
+  .ch__faits, .ch__meta, .ch__pied { position: static; text-align: left; margin-top: 1.1rem; right: auto; max-width: none; }
+  .ch__faits { grid-auto-flow: row; gap: .35rem; }
+  .ch--4 { justify-content: flex-start; padding-top: 5rem; }
+  .travaux { margin-top: .9rem; }
+  .rang { grid-template-columns: 2rem minmax(0, 1fr) 1.4rem; padding: .35rem 0; gap: .6rem; }
+  .rang__nom { font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
+  .rang__type { display: none; }
+  .enonce { font-size: clamp(1.25rem, 6vw, 1.8rem); }
+  .mot { translate: 0 -13svh; }
+  .mot--0 { padding-bottom: 0; translate: 0 6svh; line-height: .94; font-size: min(clamp(2.4rem, 21vw, 8rem), 12.5svh); }
+  .mot--0 .ligne:first-child { font-size: .36em; }
+  .mot--1 { font-size: min(clamp(3rem, 25vw, 9rem), 19svh); }
+  .mot--2 { font-size: min(clamp(3rem, 22vw, 9rem), 17svh); }
+  .mot--3 { font-size: min(clamp(2.6rem, 19vw, 8rem), 15svh); }
+  .mot--4 { font-size: min(clamp(3rem, 21vw, 9rem), 16svh); }
+  .mot--5 { translate: 0 4svh; font-size: min(clamp(3rem, 25vw, 9rem), 14svh); line-height: .88; }
+  .fiche[open] { grid-template-columns: 1fr; }
+  .fiche__plan { min-height: 9rem; }
+}
+@media (max-height: 640px) and (min-width: 900px) { .rang__type { display: none; } .rang { grid-template-columns: 3rem 1fr 2rem; } }
+
+/* ——— mouvement réduit : pas de grain, pas de pouls ; le reste est géré en JS (état par chapitre, sans glissement) */
+.calme .grain, .calme .point, .calme .chargeur__trait::after, .calme .fiche__plan::after { animation: none; }
+.calme .grain { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .001ms !important; }
+  .fiche[open] { animation: none; }
+}
+
+/* ——— sans JavaScript : les textes se lisent à la suite */
+html:not(.js) .plan--textes { position: static; padding: 6rem 0 2rem; pointer-events: auto; }
+html:not(.js) .ch { position: relative; opacity: 1; translate: none; min-height: 60vh; }
+html:not(.js) .ch :is(a, button) { pointer-events: auto; }
+html:not(.js) :is(.plan--mots, .webgl, .voile, .grain, .chargeur, .rail, .parcours, .gemme-fixe) { display: none; }

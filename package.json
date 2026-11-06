@@ -1,0 +1,12 @@
+{
+  "name": "motion",
+  "private": true,
+  "type": "module",
+  "description": "Alexandre Ducret — portfolio de motion design : un cristal 3D piloté par le défilement, mots géants en capitales romaines.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serveur": "node tools/serveur.mjs 8870",
+    "capturer": "node tools/capture.mjs",
+    "verifier": "node tools/verifier.mjs"
+  }
+}

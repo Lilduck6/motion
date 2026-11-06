@@ -1,0 +1,30 @@
+OK  3D chargée
+OK  aucun débordement horizontal
+OK  un seul <h1> ; les chapitres suivants sont des <h2>
+OK  canvas et calques décoratifs masqués aux lecteurs d’écran
+OK  chapitre 0 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[0],"courant":0}
+OK  chapitre 1 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[1],"courant":1}
+OK  chapitre 2 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[2],"courant":2}
+OK  chapitre 3 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[3],"courant":3}
+OK  chapitre 4 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[4],"courant":4}
+OK  chapitre 5 : un seul texte actif, rail à jour, liens des autres chapitres hors tabulation — {"actifs":[5],"courant":5}
+OK  un clic sur « Voir les projets » amène le chapitre 4 — [4]
+OK  cibles tactiles ≥ 44 px
+OK  focus clavier visible : chaque Tab fait apparaître un contour — evitement | solid 2px ; logo | solid 2px ; bouton bouton--petit | solid 2px ; A | solid 2px
+OK  le clavier ne sort jamais du chapitre visible (aucun focus sur un lien caché) — evitement | solid 2px ; logo | solid 2px ; bouton bouton--petit | solid 2px ; A | solid 2px
+OK  chapitre 0 : contraste AA au pire cas (14 textes mesurés) — pire 8.50:1 — .rail__n « 00 » (seuil 4.5)
+OK  chapitre 1 : contraste AA au pire cas (16 textes mesurés) — pire 6.56:1 — .ch[data-actif] .etiquette « 01 — Forme » (seuil 4.5)
+OK  chapitre 2 : contraste AA au pire cas (16 textes mesurés) — pire 6.59:1 — .ch[data-actif] .ch__faits li « Titrage et générique » (seuil 4.5)
+OK  chapitre 3 : contraste AA au pire cas (16 textes mesurés) — pire 5.53:1 — .ch[data-actif] .etiquette « 03 — Matière » (seuil 4.5)
+OK  chapitre 4 : contraste AA au pire cas (29 textes mesurés) — pire 7.57:1 — .rail__n « 04 » (seuil 4.5)
+OK  chapitre 5 : contraste AA au pire cas (15 textes mesurés) — pire 5.70:1 — .ch[data-actif] .etiquette « 05 — Contact » (seuil 4.5)
+OK  aucune erreur console (navigation, contraste)
+OK  mouvement réduit : un seul texte lisible par chapitre, aucun entre-deux
+OK  mouvement réduit : grain et animations coupés
+OK  aucune erreur console (mouvement réduit)
+OK  sans WebGL : le chargeur disparaît et le texte reste lisible — {"classe":true,"charge":false,"scene":false,"ch0":1}
+OK  sans WebGL : le défilement fonctionne toujours (liste des projets visible)
+OK  aucune erreur console (sans WebGL)
+OK  sans JavaScript : chapitres lisibles à la suite, chargeur masqué — {"tous":true,"chargeur":"none","liens":6}
+
+28/28 contrôles réussis
