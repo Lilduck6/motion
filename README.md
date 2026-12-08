@@ -2,7 +2,7 @@
 
 Un cristal en 3D qui change de forme et de lumière à chaque chapitre, entre des mots géants en capitales romaines. Les six films listés dans la section « Projets » du site sont **des exemples**.
 
-https://github.com/user-attachments/assets/8ce62f87-38a2-4da3-ae84-04089f63d5ae
+https://github.com/user-attachments/assets/0da8a3ad-e47c-42a3-8619-741c0e1ce25f
 
 Vidéo complète : 15 secondes, format vertical, sans son.
 
