@@ -2,9 +2,9 @@
 
 Un cristal en 3D qui change de forme et de lumière à chaque chapitre, entre des mots géants en capitales romaines. Les six films listés dans la section « Projets » du site sont **des exemples**.
 
-<a href="media/visite.mp4"><img src="media/apercu.gif" width="320" alt="Aperçu animé du site sur téléphone : un cristal violet au-dessus des mots « Né du mouvement », « Forme » puis « Matière »"></a>
+<img src="media/apercu.gif" width="320" alt="Aperçu animé du site sur téléphone : un cristal violet au-dessus des mots « Né du mouvement », « Forme » puis « Matière »">
 
-**[Voir la vidéo complète](media/visite.mp4)** (15 secondes, format vertical, sans son, 2 Mo)
+**[Télécharger la vidéo complète](https://github.com/Lilduck6/motion/raw/main/media/visite.mp4)** (15 secondes, format vertical, sans son, 2 Mo)
 
 ## Ce que montre la vidéo
 
