@@ -193,6 +193,32 @@ try {
   ok('aucune erreur console (navigation, contraste)', page.erreurs.length === 0, page.erreurs.join(' | '));
   page.fermer();
 
+  // ——————————————————————————————— accueil : le mot géant tient entre l'en-tête et la signature, y compris sur écran court
+  page = await ouvrir({ largeur: L, hauteur: H, mobile });
+  await pause(4000);
+  const fautes = [];
+  const TAILLES = [[320, 568], [360, 640], [375, 667], [390, 844], [405, 600], [405, 720], [768, 1024], [844, 390], [1024, 600], [1280, 720], [1440, 900], [1920, 1080]];
+  for (const [l, h] of TAILLES) {
+    await page.envoyer('Emulation.setDeviceMetricsOverride', { width: l, height: h, deviceScaleFactor: 1, mobile: false });
+    await pause(500);
+    await page.evaluer('__motion.aller(0)');
+    await pause(700);
+    const r = await page.evaluer(`(() => {
+      const boite = s => document.querySelector(s).getBoundingClientRect();
+      const lettres = [...document.querySelectorAll('.mot--0 .lettre')].map(e => e.getBoundingClientRect());
+      const croise = (a, b) => a.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      return {
+        signature: Math.round(boite('#h-0').top - Math.max(...lettres.map(x => x.bottom))),
+        entete: Math.round(Math.min(...lettres.map(x => x.top)) - boite('.entete').bottom),
+        flancs: [...document.querySelectorAll('.flanc')].some(f => lettres.some(x => croise(f.getBoundingClientRect(), x))),
+      };
+    })()`);
+    if (r.signature < 0 || r.entete < 0 || r.flancs) fautes.push(`${l}x${h} ${JSON.stringify(r)}`);
+  }
+  ok(`accueil : le mot géant ne chevauche ni la signature, ni l’en-tête, ni les petits textes (${TAILLES.length} tailles)`, fautes.length === 0, fautes.join(' | '));
+  ok('aucune erreur console (tailles d’écran)', page.erreurs.length === 0, page.erreurs.join(' | '));
+  page.fermer();
+
   // ——————————————————————————————— 3 · mouvement réduit : un seul chapitre lisible à la fois, sans glissement
   page = await ouvrir({ largeur: L, hauteur: H, mobile, calme: true });
   await pause(1500);

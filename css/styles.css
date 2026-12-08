@@ -21,6 +21,8 @@
   --gemme-3: #b88cff;
   --gemme-4: #e6ccff;
   --pad: clamp(1.25rem, 4vw, 4rem);
+  --h-entete: 4.75rem;
+  --air-accueil: 1rem;
   --ff-titre: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
   --ff-texte: 'Instrument Sans', system-ui, sans-serif;
   --ff-mono: 'DM Mono', ui-monospace, monospace;
@@ -82,7 +84,16 @@ a { color: inherit; }
   display: inline-block; translate: 0 calc((1 - var(--le)) * 64% - var(--lx) * 40%); opacity: calc(var(--le) * (1 - var(--lx)));
 }
 .mot { translate: 0 13svh; }
-.mot--0 { font-size: min(clamp(2.6rem, 10.4vw, 15rem), 17svh); }
+.mot--0 {
+  /* Le texte d'accueil est ancré en bas avec une hauteur presque fixe : sur écran court, le mot remonte (puis rapetisse)
+     pour rester au-dessus. --accueil-bas = distance mesurée du bas de l'écran au haut de ce texte (main.js). */
+  --mot-lignes: 1.31;   /* hauteur du mot, en em */
+  --mot-pose: 13svh;    /* position quand la place ne manque pas */
+  --mot-taille: min(clamp(2.6rem, 10.4vw, 15rem), 17svh);
+  --reserve: calc(var(--accueil-bas, 16rem) + var(--air-accueil));
+  font-size: min(var(--mot-taille), max(2rem, calc((100svh - var(--reserve) - var(--h-entete)) / var(--mot-lignes))));
+  translate: 0 min(var(--mot-pose), calc(50% - var(--reserve) - var(--mot-lignes) * .5em));
+}
 .mot--0 .ligne:first-child { font-size: .42em; justify-self: start; margin-left: .06em; letter-spacing: .1em; }
 .mot--1 { font-size: min(clamp(3rem, 19vw, 25rem), 30svh); }
 .mot--2 { font-size: min(clamp(3rem, 17vw, 23rem), 28svh); }
@@ -238,7 +249,7 @@ html.js body.charge :is(.plan, .halo, .entete, .rail) { opacity: 0; }
   .rang__type { display: none; }
   .enonce { font-size: clamp(1.25rem, 6vw, 1.8rem); }
   .mot { translate: 0 -13svh; }
-  .mot--0 { padding-bottom: 0; translate: 0 6svh; line-height: .94; font-size: min(clamp(2.4rem, 21vw, 8rem), 12.5svh); }
+  .mot--0 { --mot-lignes: 2.22; --mot-pose: 6svh; --mot-taille: min(clamp(2.4rem, 21vw, 8rem), 12.5svh); line-height: .94; translate: 0 min(var(--mot-pose), calc(50% - var(--reserve) - var(--mot-lignes) * .5em)); }
   .mot--0 .ligne:first-child { font-size: .36em; }
   .mot--1 { font-size: min(clamp(3rem, 25vw, 9rem), 19svh); }
   .mot--2 { font-size: min(clamp(3rem, 22vw, 9rem), 17svh); }
