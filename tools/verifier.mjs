@@ -193,29 +193,35 @@ try {
   ok('aucune erreur console (navigation, contraste)', page.erreurs.length === 0, page.erreurs.join(' | '));
   page.fermer();
 
-  // ——————————————————————————————— accueil : le mot géant tient entre l'en-tête et la signature, y compris sur écran court
+  // ——————————————————————————————— accueil et contact : le mot géant tient entre l'en-tête et le texte du bas, y compris sur écran court
   page = await ouvrir({ largeur: L, hauteur: H, mobile });
   await pause(4000);
-  const fautes = [];
   const TAILLES = [[320, 568], [360, 640], [375, 667], [390, 844], [405, 600], [405, 720], [768, 1024], [844, 390], [1024, 600], [1280, 720], [1440, 900], [1920, 1080]];
+  // [chapitre, nom, premier élément du texte du bas]
+  const ECRANS = [[0, 'accueil', '#h-0'], [5, 'contact', '.ch--5 .etiquette']];
+  const fautes = new Map(ECRANS.map(([k]) => [k, []]));
   for (const [l, h] of TAILLES) {
     await page.envoyer('Emulation.setDeviceMetricsOverride', { width: l, height: h, deviceScaleFactor: 1, mobile: false });
     await pause(500);
-    await page.evaluer('__motion.aller(0)');
-    await pause(700);
-    const r = await page.evaluer(`(() => {
-      const boite = s => document.querySelector(s).getBoundingClientRect();
-      const lettres = [...document.querySelectorAll('.mot--0 .lettre')].map(e => e.getBoundingClientRect());
-      const croise = (a, b) => a.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-      return {
-        signature: Math.round(boite('#h-0').top - Math.max(...lettres.map(x => x.bottom))),
-        entete: Math.round(Math.min(...lettres.map(x => x.top)) - boite('.entete').bottom),
-        flancs: [...document.querySelectorAll('.flanc')].some(f => lettres.some(x => croise(f.getBoundingClientRect(), x))),
-      };
-    })()`);
-    if (r.signature < 0 || r.entete < 0 || r.flancs) fautes.push(`${l}x${h} ${JSON.stringify(r)}`);
+    for (const [k, , texte] of ECRANS) {
+      await page.evaluer(`__motion.aller(__motion.cible(${k}))`);
+      await pause(700);
+      const r = await page.evaluer(`(() => {
+        const boite = s => document.querySelector(s).getBoundingClientRect();
+        const lettres = [...document.querySelectorAll('.mot--${k} .lettre')].map(e => e.getBoundingClientRect());
+        const croise = (a, b) => a.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        return {
+          texte: Math.round(boite('${texte}').top - Math.max(...lettres.map(x => x.bottom))),
+          entete: Math.round(Math.min(...lettres.map(x => x.top)) - boite('.entete').bottom),
+          flancs: [...document.querySelectorAll('.flanc')].some(f => lettres.some(x => croise(f.getBoundingClientRect(), x))),
+        };
+      })()`);
+      if (r.texte < 0 || r.entete < 0 || r.flancs) fautes.get(k).push(`${l}x${h} ${JSON.stringify(r)}`);
+    }
   }
-  ok(`accueil : le mot géant ne chevauche ni la signature, ni l’en-tête, ni les petits textes (${TAILLES.length} tailles)`, fautes.length === 0, fautes.join(' | '));
+  for (const [k, nom] of ECRANS) {
+    ok(`${nom} : le mot géant ne chevauche ni le texte du bas, ni l’en-tête, ni les petits textes (${TAILLES.length} tailles)`, fautes.get(k).length === 0, fautes.get(k).join(' | '));
+  }
   ok('aucune erreur console (tailles d’écran)', page.erreurs.length === 0, page.erreurs.join(' | '));
   page.fermer();
 

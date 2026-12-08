@@ -71,13 +71,15 @@ etroitMQ.addEventListener('change', construireMots);
 
 // ———————————————————————————————————————————— mesures
 const articles = $$('.ch');
-// accueil : le mot géant doit connaître la place prise en bas par le texte (elle dépend de la largeur et des polices)
-const basAccueil = $('.ch__bas', articles[0]);
-const veilleAccueil = new ResizeObserver(() => {
-  if (basAccueil.offsetHeight) mots[0].style.setProperty('--accueil-bas', `${articles[0].offsetHeight - basAccueil.offsetTop}px`);
-});
-veilleAccueil.observe(articles[0]);
-veilleAccueil.observe(basAccueil);
+// accueil et contact : le mot géant doit connaître la place prise en bas par le texte (elle dépend de la largeur et des polices)
+for (const k of [0, 5]) {
+  const bas = $('.ch__bas', articles[k]);
+  const veille = new ResizeObserver(() => {
+    if (bas.offsetHeight) mots[k].style.setProperty('--ch-bas', `${articles[k].offsetHeight - bas.offsetTop}px`);
+  });
+  veille.observe(articles[k]);
+  veille.observe(bas);
+}
 const spacers = $$('.parcours section');
 const liensRail = $$('.rail a');
 let tops = bornes(spacers.map(() => 1));
